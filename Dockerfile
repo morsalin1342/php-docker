@@ -4,8 +4,8 @@ ARG PHP_VERSION=8.4
 ARG IMAGE_TYPE=fpm
 # Use a build-time argument to specify the Node.js version. Defaulting to 24.
 ARG NODE_VERSION=24
-# Exact NodeSource package of that Node.js line (24.22.3, the 2026-11-10 security release; NodeSource node_24.x, 2026-11-22).
-ARG NODE_PACKAGE_VERSION=24.22.3-1nodesource1
+# Exact NodeSource package of that Node.js line (24.23.0, 2026-11-30; NodeSource node_24.x, 2026-11-30).
+ARG NODE_PACKAGE_VERSION=24.23.0-1nodesource1
 # npm replaces the one bundled with Node: npm 11.19.1 (Node 24.22.1) still bundles
 # brace-expansion and undici releases with high CVEs; npm 12.2.3 bundles undici
 # 6.29.1, which fixes CVE-2026-109869, CVE-2026-109383 and CVE-2026-87018.
@@ -134,7 +134,7 @@ RUN set -eux; \
 # First, copy the main installer utility from its official image, pinned to a release
 # and its digest. The workflow reads this tag to fetch the same release's
 # data/supported-extensions; move the tag, the digest and that file together.
-COPY --from=ghcr.io/mlocati/php-extension-installer:2.13.2@sha256:4fd45396c16685266d32bf147a24ecd5e81029d3820295895bf4a90131190ac9 /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=ghcr.io/mlocati/php-extension-installer:2.13.4@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de /usr/bin/install-php-extensions /usr/local/bin/
 
 # Copy our custom script and data files
 COPY ./scripts/install-extensions.sh /usr/local/bin/
@@ -149,7 +149,7 @@ RUN chmod +x /usr/local/bin/install-extensions.sh && \
 
 # ==> 3. Install Global PHP Tools <==
 # Copy Composer from the official image, pinned to a release and its digest
-COPY --from=composer:2.11.2@sha256:50ea4d33fdcde1adb0f045547295faa1548b33872e5f789dae5b02ce2fb5de93 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.3@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 /usr/bin/composer /usr/local/bin/composer
 
 # Add WP-CLI (WordPress Command Line Interface)
 # (a pinned release, verified against its published SHA-256)

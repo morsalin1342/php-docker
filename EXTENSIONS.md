@@ -138,9 +138,9 @@ These are absent from the images; add them in your own image if you need them.
 | Tool | Version | Notes |
 |---|---|---|
 | PHP | 8.5.13 (NTS) | The tag selects the version: 8.2, 8.3, 8.4 or 8.5. |
-| Composer | 2.11.2 | Copied from the official `composer:2.11.2` image, pinned by digest. |
+| Composer | 2.11.3 | Copied from the official `composer:2.11.3` image, pinned by digest. |
 | WP-CLI | 2.12.0 | A pinned release, checked against its published SHA-256 at build time (`WP_CLI_VERSION`, `WP_CLI_SHA256`). |
-| Node.js / npm | 24.22.3 / 12.2.3 | Node.js is the NodeSource package `NODE_PACKAGE_VERSION` of the `NODE_VERSION` line (default 24); npm is `NPM_VERSION`, installed over the npm Node.js bundles. |
+| Node.js / npm | 24.23.0 / 12.2.3 | Node.js is the NodeSource package `NODE_PACKAGE_VERSION` of the `NODE_VERSION` line (default 24); npm is `NPM_VERSION`, installed over the npm Node.js bundles. |
 | MariaDB client | 12.3.4 | From MariaDB's own apt repository (series set by `MARIADB_SERIES`; the repository key is checked against a pinned fingerprint). The `mysql`, `mysqldump`, `mysqlcheck`, `mysqladmin`, `mysqlimport` and `mysqlshow` commands are small wrappers for the `mariadb*` tools, which run under their own names so that no "Deprecated program name" notice is printed. There is no MySQL client. |
 | libfcgi-bin (`cgi-fcgi`) | 2.4.5 | Query PHP-FPM's status page from a script. |
 | ImageMagick | 7.1.1-43 |  |
@@ -157,7 +157,7 @@ These are absent from the images; add them in your own image if you need them.
 | `PHP_VERSION` | `8.4` | PHP branch: 8.2, 8.3, 8.4 or 8.5 |
 | `DEBIAN_RELEASE` | `trixie` | `trixie` (the only one built) or `bookworm` for a PHP version without a trixie base image |
 | `NODE_VERSION` | `24` | Node.js major version (the NodeSource `node_<major>.x` repository) |
-| `NODE_PACKAGE_VERSION` | `24.22.3-1nodesource1` | Exact NodeSource `nodejs` package; it must belong to `NODE_VERSION` |
+| `NODE_PACKAGE_VERSION` | `24.23.0-1nodesource1` | Exact NodeSource `nodejs` package; it must belong to `NODE_VERSION` |
 | `NPM_VERSION` | `12.2.3` | npm release installed over the one Node.js bundles; the build checks `npm -v` matches |
 | `NODE_KEY_FPR` | pinned | Expected fingerprint of NodeSource's repository signing key |
 | `MARIADB_SERIES` | `12.3` | MariaDB client series |
