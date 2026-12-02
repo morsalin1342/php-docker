@@ -124,9 +124,11 @@ jobs:
           file: ./Dockerfile
           load: true
           push: false
-          # Scheduled and manual runs are the security rebuilds: skip the build cache
-          # so the OS package upgrade really runs again, and pull the base image again.
-          no-cache: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+          # The image is a single stage that also upgrades OS packages, so every run
+          # skips the build cache: a cached upgrade layer would miss security fixes
+          # published after it was built.
+          no-cache: true
+          # Scheduled and manual runs are the security rebuilds: pull the base image again.
           pull: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
           # Pass the PHP version and image type as build arguments.
           build-args: |
